@@ -1,0 +1,131 @@
+{% extends 'base.html' %} {% block content %}
+<h1 class="text-center my-5">Home</h1>
+<div class="row">
+  <div class="col-md-10 offset-md-1">
+    <!-- Add Todo Form -->
+    <div class="card">
+      <div class="card-body">
+        {% if messages %} {% for message in messages %}
+        <div
+          class="alert alert-{{ message.tags }} alert-dismissible fade show"
+          role="alert"
+        >
+          {{ message }}
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close"
+          ></button>
+        </div>
+        {% endfor %} {% endif %}
+        <form action="{% url 'add_task' %}" method="POST">
+          {% csrf_token %}
+          <div class="input-group">
+            <input
+              type="text"
+              name="task"
+              class="form-control"
+              placeholder="Enter your task"
+              {%
+              if
+              task_obj
+              %}
+              value="{{ task_obj.task }}"
+              {%
+              endif
+              %}
+            />
+            <button type="submit" class="btn btn-primary">
+              {% if task_obj %} Update Task {% else %} Add Task {% endif %}
+            </button>
+          </div>
+          {% if task_obj %}
+          <input type="hidden" name="task_id" value="{{ task_obj.id }}" />
+          {% endif %}
+        </form>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <!-- Todo List -->
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="card-title mb-0">My Tasks</h5>
+          </div>
+          <div class="card-body">
+            {% if tasks %}
+            <ul class="list-group list-group-flush">
+              {% for task in tasks %} {% if not task.completed %}
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                {{ task.task }}
+                <div>
+                  <a
+                    href="{% url 'mark_as_done' task.id %}"
+                    class="btn btn-success btn-sm"
+                    >Done</a
+                  >
+                  <a
+                    href="{% url 'edit_task' task.id %}"
+                    class="btn btn-primary btn-sm"
+                    >Edit</a
+                  >
+                  <a
+                    href="{% url 'delete_task' task.id %}"
+                    class="btn btn-danger btn-sm"
+                    >Delete</a
+                  >
+                </div>
+              </li>
+              {% endif %} {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-center mb-0">No tasks available</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Completed Tasks List -->
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="card-title mb-0">Completed Tasks</h5>
+          </div>
+          <div class="card-body">
+            {% if tasks %}
+            <ul class="list-group list-group-flush">
+              {% for task in tasks %} {% if task.completed %}
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                <s>{{ task.task }}</s>
+                <div>
+                  <a
+                    href="{% url 'mark_as_undone' task.id %}"
+                    class="btn btn-warning btn-sm"
+                    >Undo</a
+                  >
+                  <a
+                    href="{% url 'delete_task' task.id %}"
+                    class="btn btn-danger btn-sm"
+                    >Delete</a
+                  >
+                </div>
+              </li>
+              {% endif %} {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-center mb-0">No completed tasks</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
