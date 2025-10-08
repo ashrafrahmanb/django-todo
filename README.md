@@ -1,13 +1,45 @@
-# Django ToDo Application
-A simple, full-stack ToDo application built using the Django framework in Python. It allows users to create, read, update, and delete tasks.
+# 📝 Django To-Do Application
 
-## Prerequisites
-Before you begin, ensure you have the following software installed on your machine or within your virtual machine environment:
+This is a simple **Django-based To-Do web application** that allows users to create, edit, and manage their daily tasks.  
+It's built using the **Python Django framework** and uses **SQLite3** as the default database.
 
-- Python: Version 3.8 or higher
-- pip: Python package installer (usually comes with Python)
+---
 
-## Installation and Setup
-Follow these steps to get your development environment up and running.
+## 🚀 Features
 
-### Clone the Repository
+- Create, update, and delete to-do tasks  
+- Mark tasks as completed or pending  
+- Organized templates using Django Template Engine  
+- Media support for file uploads  
+- Modular app structure for scalability
+- Form validation and error handling
+- Success/error message notifications
+
+---
+
+## 🧩 Project Structure
+
+django-todo/
+├── env/                # Virtual environment (do not upload to Git)
+├── media/             # Uploaded media files
+├── templates/         # HTML templates
+├── todo/             # Django app directory
+│   ├── migrations/   # Database migrations
+│   ├── admin.py     # Admin configuration
+│   ├── models.py    # Data models
+│   ├── urls.py      # URL routing
+│   └── views.py     # View logic
+├── todo_main/        # Django project settings & URLs
+├── db.sqlite3        # Default SQLite database
+├── manage.py         # Django management script
+├── README.md         # Project documentation
+└── requirements.txt  # Project dependencies
+
+---
+
+## ⚙️ Setup Instructions
+
+Follow these steps to run the project locally 👇
+
+### 1️⃣ Clone the Repository
+
